@@ -160,14 +160,43 @@ class AppController:
         """
         return self.state.last_response
 
-    # TODO: Implement these in future versions
-    # def navigate_back(self):
-    #     """Navigate back in history."""
-    #     pass
-    #
-    # def navigate_forward(self):
-    #     """Navigate forward in history."""
-    #     pass
+    def can_navigate_back(self) -> bool:
+        """Check if back navigation is available."""
+        return self.state.can_navigate_back()
+    
+    def can_navigate_forward(self) -> bool:
+        """Check if forward navigation is available."""
+        return self.state.can_navigate_forward()
+    
+    def navigate_back(self) -> Optional[str]:
+        """
+        Navigate back in history.
+        
+        Returns:
+            The URL to navigate to, or None if back navigation not possible
+        """
+        if not self.state.can_navigate_back():
+            return None
+        
+        self.state.navigation_index -= 1
+        url = self.state.navigation_history[self.state.navigation_index]
+        log.info(f"Navigating back to: {url}", "AppController")
+        return url
+    
+    def navigate_forward(self) -> Optional[str]:
+        """
+        Navigate forward in history.
+        
+        Returns:
+            The URL to navigate to, or None if forward navigation not possible
+        """
+        if not self.state.can_navigate_forward():
+            return None
+        
+        self.state.navigation_index += 1
+        url = self.state.navigation_history[self.state.navigation_index]
+        log.info(f"Navigating forward to: {url}", "AppController")
+        return url
     #
     # def add_bookmark(self, url: str, title: str):
     #     """Add a bookmark."""
