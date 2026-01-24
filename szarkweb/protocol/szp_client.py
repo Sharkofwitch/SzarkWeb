@@ -99,7 +99,11 @@ class SzpClient:
         # Add Host header for domain-based routing
         request.headers["Host"] = host
         
-        return self._send_request(host, port, request)
+        # Route virtual domains to localhost while preserving Host header
+        VIRTUAL_DOMAINS = ["szp.news", "szp.dev", "szp.art", "szp.data", "szp.social"]
+        server_host = "localhost" if host in VIRTUAL_DOMAINS else host
+        
+        return self._send_request(server_host, port, request)
 
     def _send_request(
         self, host: str, port: int, request: SzpRequest

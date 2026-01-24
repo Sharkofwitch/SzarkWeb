@@ -202,7 +202,7 @@ class TabBar(QWidget):
         self.setMaximumHeight(40)
         log.debug("TabBar created", "TabBar")
 
-    def add_tab(self, tab_id: str, title: str) -> Tab:
+    def add_tab(self, tab_id: str, title: str) -> str:
         """
         Add a new tab.
 
@@ -211,7 +211,7 @@ class TabBar(QWidget):
             title: Tab title
 
         Returns:
-            The created tab widget
+            The tab_id of the created tab
         """
         tab = Tab(tab_id, title)
         tab.clicked.connect(self._on_tab_clicked)
@@ -222,7 +222,7 @@ class TabBar(QWidget):
         self.tabs.append(tab)
 
         log.debug(f"Tab added: {tab_id}", "TabBar")
-        return tab
+        return tab_id
 
     def remove_tab(self, tab_id: str):
         """
