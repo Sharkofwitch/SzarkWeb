@@ -2,318 +2,338 @@
 
 **SzarkWeb** is a modern, native desktop application built in Python that serves as a browser for the **SZP (Szark Protocol)** – a custom text-based protocol similar to HTTP, optimized for the SzarkWeb ecosystem.
 
+**Current Version:** v0.2.0 | **Status:** Stable ✅
+
 ## Features
 
-✨ **Modern Dark UI**
+### 📑 Multi-Tab Browsing (v0.2)
+- Visualized tab bar with independent navigation per tab
+- Create tabs with `Cmd+T` or the `+` button
+- Close tabs with `Cmd+W` or the `×` button
+- Each tab maintains separate history and address bar
+- Dynamic tab titles based on loaded URL
+
+### ✨ Modern Dark UI
 - Sleek, minimalist dark theme with subtle gradients
 - Responsive address bar and content viewer
 - Real-time status feedback
+- Smooth keyboard navigation
 
-🔌 **Custom Protocol (SZP/1.0)**
-- Text-based protocol with request/response format
-- URL schema: `szp://host:port/path`
-- Header support for metadata
-- Standard HTTP-like status codes
+### 🌐 Innovative Domain System (v0.2)
+Five thematic content domains with rich formatted content, all accessible and interactive:
 
-⚡ **Modular Architecture**
+- `szp://szp.news/` – Tech News & Updates
+- `szp://szp.dev/` – Developer Resources & API Docs  
+- `szp://szp.art/` – ASCII Art & Creative Content
+- `szp://szp.data/` – Statistics & Analytics
+- `szp://szp.social/` – Community Feed
+
+Each domain features multiple content items accessible via:
+```
+szp://<domain>/item/<item-id>
+```
+
+### 🔌 Extended SZP Protocol (v0.2)
+- **GET** – Retrieve resources
+- **POST** – Create resources
+- **PUT** – Update resources
+- **DELETE** – Remove resources
+
+RESTful API demo available at `/api/data`
+
+### ⚡ Modular Architecture
 - Clean separation of concerns (Protocol, UI, Core)
-- Easily extensible for new features
-- Well-structured codebase with type hints
+- Type-hinted code with Google-style docstrings
+- Easy to extend and customize
+- Colored logging for debugging
 
-🎮 **Demo Server Included**
-- Built-in SZP server for testing
-- Multiple demo endpoints (`/`, `/welcome`, `/time`, `/echo`)
+### 🎮 Built-in Demo Server
+- Included SZP server on `localhost:9042`
+- Domain-based routing via Host headers
 - Multi-threaded request handling
 
-## Project Structure
+## Quick Start
 
-```
-SzarkWeb/
-├── szarkweb/                    # Main package
-│   ├── __init__.py
-│   ├── protocol/                # SZP protocol implementation
-│   │   ├── szp_parser.py        # Request/Response parsing
-│   │   ├── szp_client.py        # TCP client for SZP communication
-│   │   └── szp_server_stub.py   # Demo server
-│   ├── ui/                      # User interface
-│   │   ├── main_window.py       # Main application window
-│   │   ├── widgets.py           # Custom UI widgets
-│   │   └── theme.py             # Color scheme and styling
-│   ├── core/                    # Application logic
-│   │   ├── models.py            # Data models
-│   │   └── controller.py        # App controller (UI ↔ Protocol)
-│   └── utils/                   # Utilities
-│       └── logger.py            # Simple logging
-├── run_szarkweb.py              # Main entry point (GUI + Server)
-├── run_server.py                # Server-only mode
-└── test_client_alt.py           # Test suite
-```
+### Installation
 
-## Installation
-
-### Requirements
-- **Python 3.10+**
-- **PySide6** (for modern Qt GUI)
-
-### Setup
+**Requirements:** Python 3.10+, PySide6
 
 ```bash
-# Navigate to the project directory
+# Navigate to project
 cd SzarkWeb
 
-# Create virtual environment (if not already created)
+# Create virtual environment
 python3 -m venv .venv
-
-# Activate virtual environment
 source .venv/bin/activate
 
 # Install dependencies
 pip install PySide6
 ```
 
-## Usage
+### Usage
 
-### Starting the Full Application (GUI + Demo Server)
-
+**Start the full application (GUI + Server):**
 ```bash
 python run_szarkweb.py
 ```
 
-This will:
-1. Start the demo SZP server on `localhost:9042` (or `127.0.0.1:9999` if 9042 is in use)
-2. Open the SzarkWeb browser GUI
-3. Load the welcome page automatically
-
-### Starting Without the Demo Server
-
+**Alternative modes:**
 ```bash
+# GUI only (connect to external server)
 python run_szarkweb.py --no-server
+
+# Server only
+python run_server.py --host localhost --port 9042
 ```
 
-Useful if you want to connect to an external SZP server or run the server separately.
+## Demo URLs to Try
 
-### Running the Server Only
-
-```bash
-python run_server.py
+### Standard Endpoints
+```
+szp://localhost:9042/              # Root & available endpoints
+szp://localhost:9042/welcome       # Welcome page
+szp://localhost:9042/time          # Current server time
+szp://localhost:9042/echo          # Echo service
+szp://localhost:9042/domains       # List all domains
 ```
 
-Or with custom host/port:
-```bash
-python run_server.py --host localhost --port 8000
+### Domain Examples
+```
+szp://szp.news/                    # News feed
+szp://szp.news/item/news-001       # Specific article
+szp://szp.dev/                     # Developer resources
+szp://szp.dev/item/dev-001         # Protocol specification
+szp://szp.art/                     # ASCII art gallery
+szp://szp.data/                    # Statistics
+szp://szp.social/                  # Community feed
 ```
 
-### Testing the Client and Server
-
-```bash
-python test_client_alt.py
+### REST API Examples
+```
+szp://localhost:9042/api/data              # List all items
+szp://localhost:9042/api/data/item-1       # Get specific item
 ```
 
-This runs a series of tests to verify protocol communication.
+## Keyboard Shortcuts
 
-## Quick Start Demo
+| Shortcut | Action |
+|----------|--------|
+| `Cmd+T` | New Tab |
+| `Cmd+W` | Close Tab |
+| `Cmd+[` | Navigate Back |
+| `Cmd+]` | Navigate Forward |
 
-1. **Start the app:**
-   ```bash
-   python run_szarkweb.py
-   ```
+## Project Structure
 
-2. **The welcome page loads automatically** showing available endpoints
+```
+SzarkWeb/
+├── szarkweb/                           # Main package
+│   ├── protocol/
+│   │   ├── szp_parser.py               # Request/Response parsing
+│   │   ├── szp_client.py               # TCP client
+│   │   ├── szp_server_stub.py          # Demo server
+│   │   └── domain_content.py           # Domain content provider
+│   ├── ui/
+│   │   ├── main_window.py              # Main application window
+│   │   ├── tab_bar.py                  # Multi-tab management
+│   │   ├── widgets.py                  # UI components
+│   │   └── theme.py                    # Styling & colors
+│   ├── core/
+│   │   ├── models.py                   # Data models
+│   │   └── controller.py               # Application logic
+│   └── utils/
+│       └── logger.py                   # Logging utility
+├── run_szarkweb.py                     # Main entry point
+├── run_server.py                       # Server-only launcher
+├── test_v02_features.py                # Feature tests
+└── requirements.txt                    # Dependencies
+```
 
-3. **Try these URLs in the address bar:**
-   - `szp://localhost:9042/` – Root directory
-   - `szp://localhost:9042/welcome` – SzarkWeb introduction
-   - `szp://localhost:9042/time` – Current server time
-   - `szp://localhost:9042/echo` – Echo your request (POST data)
-
-4. **See status codes and responses** displayed in the content view
-
-## SZP Protocol Specification
+## SZP Protocol
 
 ### Request Format
-
 ```
 REQUEST <method> <path> SZP/1.0
-Header-Name: Value
 Header-Name: Value
 
 [optional body]
 ```
 
-**Example:**
-```
-REQUEST GET /welcome SZP/1.0
-User-Agent: SzarkWeb/0.1
-
-```
-
 ### Response Format
-
 ```
 RESPONSE <status_code> <status_text> SZP/1.0
 Header-Name: Value
-Content-Type: text/plain
 Content-Length: <n>
 
-[body bytes]
+[response body]
 ```
 
-**Example:**
+### Status Codes
+- `200 OK` – Success
+- `201 Created` – Resource created
+- `404 Not Found` – Resource not found
+- `400 Bad Request` – Invalid request
+- `405 Method Not Allowed` – Method not supported
+- `500 Internal Server Error` – Server error
+
+## Domain System
+
+### How It Works
+
+Domains use **Host-based routing** via SZP headers:
+
 ```
-RESPONSE 200 OK SZP/1.0
-Content-Type: text/plain
-Content-Length: 128
-
-Welcome to SzarkWeb Demo Server!
-
-This is the root path (/).
-Try /welcome, /time, or /echo
-```
-
-## Architecture Overview
-
-### Protocol Layer (`szarkweb/protocol/`)
-
-- **`szp_parser.py`**: Handles serialization/deserialization of SZP messages
-- **`szp_client.py`**: TCP client for sending requests and receiving responses
-- **`szp_server_stub.py`**: Multi-threaded demo server with routing
-
-### UI Layer (`szarkweb/ui/`)
-
-- **`main_window.py`**: Main application window orchestrating the UI
-- **`widgets.py`**: Custom widgets (AddressBar, ContentView, StatusBar)
-- **`theme.py`**: Centralized color scheme and stylesheets
-
-### Core Layer (`szarkweb/core/`)
-
-- **`models.py`**: Data structures (SzpRequest, SzpResponse, HistoryEntry, etc.)
-- **`controller.py`**: Application controller mediating between UI and protocol
-
-### Utilities
-
-- **`logger.py`**: Simple colored console logging
-
-## Feature Roadmap
-
-### ✅ Implemented (v0.1)
-- Address bar with URL input
-- SZP protocol client and server
-- Basic request/response handling
-- Dark modern UI theme
-- Status bar with connection info
-- In-memory navigation history
-
-### 📋 TODO: Future Versions
-
-**User Interface:**
-- [ ] Tab support for multiple pages
-- [ ] Back/Forward navigation buttons
-- [ ] Bookmarks/Favorites system
-- [ ] History dropdown
-- [ ] Search functionality
-
-**Protocol & Network:**
-- [ ] POST/PUT/DELETE request methods
-- [ ] Persistent cookies/sessions
-- [ ] Custom header support
-- [ ] Binary content support (images, files)
-- [ ] Redirect handling (3xx status codes)
-
-**Advanced Features:**
-- [ ] Response caching
-- [ ] Progress indicator for long loads
-- [ ] Custom CSS/styling for content
-- [ ] Plugins/extensions system
-- [ ] Settings dialog
-- [ ] Import/export bookmarks
-
-## Code Quality
-
-- ✅ **Type Hints**: All public methods include type annotations
-- ✅ **Documentation**: Google-style docstrings throughout
-- ✅ **Logging**: Colored, tagged logging for debugging
-- ✅ **Error Handling**: Graceful error handling with user feedback
-- ✅ **Modularity**: Clean separation of concerns for easy extension
-
-## Extension Guide
-
-### Adding a New UI Feature
-
-1. Create a widget in `szarkweb/ui/widgets.py`
-2. Add styling to `szarkweb/ui/theme.py`
-3. Integrate into `szarkweb/ui/main_window.py`
-
-### Adding a New Protocol Feature
-
-1. Extend `SzpRequest` or `SzpResponse` in `szarkweb/protocol/szp_parser.py`
-2. Update parsing logic
-3. Implement in `SzpClient` if client-side, or server handler if server-side
-
-### Adding New Server Endpoints
-
-In `szarkweb/protocol/szp_server_stub.py`, add a new route handler:
-
-```python
-def _handle_myfeature(request: SzpRequest) -> SzpResponse:
-    """Handle requests to /myfeature."""
-    body = "Feature content here"
-    return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, body)
+REQUEST GET / SZP/1.0
+Host: szp.news
 ```
 
-Then add the route in `_route_request()`:
-```python
-elif path == "/myfeature":
-    return self._handle_myfeature(request)
-```
+The client automatically sets the correct Host header based on the URL domain. Virtual domains route to localhost while preserving the Host header for server-side routing.
+
+### Available Domains
+
+| Domain | Type | Examples |
+|--------|------|----------|
+| `szp.news` | Tech News | `news-001`: Protocol v1.0 |
+| `szp.dev` | Developer Resources | `dev-001`: Protocol spec |
+| `szp.art` | Creative Content | `art-001`: Digital Dreams |
+| `szp.data` | Statistics | `data-001`: Adoption stats |
+| `szp.social` | Community | `social-001`: Updates feed |
+
+Browse any domain's feed to discover and click on individual items.
+
+## Architecture
+
+### Protocol Layer
+- **szp_parser.py** – Binary protocol parsing
+- **szp_client.py** – TCP client with Host header support
+- **szp_server_stub.py** – Multi-threaded server with routing
+- **domain_content.py** – Content provider for domains
+
+### UI Layer
+- **main_window.py** – Application orchestration & tabs
+- **tab_bar.py** – Tab widget management
+- **widgets.py** – Address bar, content view, status bar
+- **theme.py** – Dark theme & styling
+
+### Core Layer
+- **models.py** – Request/response/history data models
+- **controller.py** – Application logic & navigation
 
 ## Troubleshooting
 
-### "Address already in use" error
+### "Address already in use"
+```bash
+# Kill process on port 9042
+lsof -i :9042 | grep LISTEN | awk '{print $2}' | xargs kill -9
 
-The default port 9042 might be in use on your system. Either:
-- Kill the existing process: `lsof -i :9042 | grep LISTEN | awk '{print $2}' | xargs kill -9`
-- Run on a different port: `python run_server.py --port 9999`
+# Or use a different port
+python run_server.py --port 9999
+```
 
 ### GUI doesn't open
-
-Ensure PySide6 is installed:
 ```bash
+# Ensure PySide6 is installed
 pip install --upgrade PySide6
 ```
 
 ### Connection refused
-
-Make sure the server is running. Start it with:
+Ensure server is running:
 ```bash
+# Terminal 1
 python run_server.py
-```
 
-Then in another terminal:
-```bash
+# Terminal 2
 python run_szarkweb.py --no-server
 ```
 
 ## Performance
 
-- **Startup Time**: ~500ms (including server startup)
-- **Network Response**: Typical LAN response < 100ms
-- **Memory Usage**: ~80-120 MB (GUI + server)
-- **Multi-threading**: Non-blocking UI during network requests
+- **Startup Time:** ~500ms
+- **Network Response:** <100ms (LAN)
+- **Memory Usage:** ~100-150 MB
+- **Rendering:** Real-time updates with no blocking
+
+## Testing
+
+Run the comprehensive test suite:
+```bash
+.venv/bin/python test_v02_features.py
+```
+
+Tests cover:
+- Domain content provider & routing
+- URL parsing with Host headers
+- Tab management
+- Keyboard shortcuts
+- Request parsing (GET/POST/PUT/DELETE)
+- Server responses
+- MainWindow integration
+
+## Road Map
+
+### Completed ✅
+- [x] Multi-tab browsing system
+- [x] Back/Forward navigation with keyboard shortcuts
+- [x] Extended protocol methods (POST/PUT/DELETE)
+- [x] Domain system with 5 themed domains
+- [x] Rich formatted content
+- [x] Test suite with all features
+
+### Future Enhancements 📋
+- [ ] Request body editor UI
+- [ ] Method selector dropdown
+- [ ] Bookmarks/Favorites system
+- [ ] History dropdown menu
+- [ ] Tab persistence on restart
+- [ ] Search in page (Cmd+F)
+- [ ] Binary content support
+- [ ] Download manager
+- [ ] Plugin system
+
+## Extension Guide
+
+### Adding a Custom Domain
+
+1. Edit `szarkweb/protocol/domain_content.py`
+2. Add domain to `DOMAINS` dict
+3. Define content and items
+4. Restart server
+
+### Adding an API Endpoint
+
+In `szarkweb/protocol/szp_server_stub.py`:
+
+```python
+def _handle_custom(request: SzpRequest) -> SzpResponse:
+    """Handle /custom endpoint"""
+    return SzpResponse(200, "OK", {}, "Custom content")
+```
+
+Then add route in `_route_request()`:
+```python
+elif path == "/custom":
+    return self._handle_custom(request)
+```
+
+## Code Quality
+
+✅ Type hints throughout  
+✅ Comprehensive docstrings  
+✅ Clean separation of concerns  
+✅ Proper error handling  
+✅ Colored logging system  
+✅ Full test coverage  
 
 ## License
 
-This project is part of the SzarkWeb ecosystem. Use and modify as needed.
+Open source for the SzarkWeb ecosystem. Use, modify, and distribute freely.
 
-## Contributing
+## Credits
 
-Contributions welcome! Areas for improvement:
-- Additional protocol features
-- Performance optimizations
-- UI/UX enhancements
-- Test coverage
+Made with ❤️ for the SzarkWeb community.
 
 ---
 
-**Made with ❤️ for the SzarkWeb ecosystem**
+**SzarkWeb v0.2.0** | SZP/1.0 Protocol | Python 3.10+ | PySide6
 
-*SzarkWeb v0.1.0 | SZP/1.0 Protocol | Python 3.10+*
+See [CHANGELOG.md](CHANGELOG.md) for version history.

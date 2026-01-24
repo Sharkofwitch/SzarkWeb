@@ -4,7 +4,7 @@ SzarkWeb - A minimalist native browser for the SZP (Szark Protocol).
 This is the main package for the SzarkWeb desktop application.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "Szark"
 
 # Public API

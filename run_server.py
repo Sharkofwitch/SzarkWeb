@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
 
     log.info("=" * 60, "server")
-    log.info("SzarkWeb Demo Server v0.1.0", "server")
+    log.info("SzarkWeb Demo Server v0.2.0", "server")
     log.info("=" * 60, "server")
 
     # Start server

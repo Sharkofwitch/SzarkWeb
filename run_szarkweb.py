@@ -139,7 +139,7 @@ def main():
     args = parse_arguments()
 
     log.info("=" * 60, "main")
-    log.info("SzarkWeb v0.1.0 - Minimalist SZP Browser", "main")
+    log.info("SzarkWeb v0.2.0 - Minimalist SZP Browser", "main")
     log.info("=" * 60, "main")
 
     # Determine which mode to run in

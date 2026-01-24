@@ -200,53 +200,92 @@ Headers:
     
     @staticmethod
     def _handle_domains(request: SzpRequest) -> SzpResponse:
-        """Handle requests to /domains - list available domains."""
-        body = """╔══════════════════════════════════════════════════════════╗
-║               AVAILABLE SZP DOMAINS                       ║
-╚══════════════════════════════════════════════════════════╝
+        """Handle requests to /domains - list available domains with easy-access URLs."""
+        body = """╔══════════════════════════════════════════════════════════════╗
+║                  AVAILABLE SZP DOMAINS                      ║
+║           All domains are clickable - copy to address bar  ║
+╚══════════════════════════════════════════════════════════════╝
 
-Explore the SZP ecosystem with these innovative domains:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-┌──────────────────────────────────────────────────────────┐
-│ 📰 SZP.NEWS - Tech News & Updates                        │
-├──────────────────────────────────────────────────────────┤
-│ Visit: szp://szp.news/                                   │
-│ Latest protocol news, announcements, and community posts │
-└──────────────────────────────────────────────────────────┘
+📰 TECH NEWS & UPDATES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL:  szp://szp.news/
+Type: Tech News & Community Updates
+Feed: Browse all news articles
+Item: szp://szp.news/item/news-001
+      → "SZP Protocol Reaches v1.0"
 
-┌──────────────────────────────────────────────────────────┐
-│ 💻 SZP.DEV - Developer Resources                         │
-├──────────────────────────────────────────────────────────┤
-│ Visit: szp://szp.dev/                                    │
-│ Documentation, tutorials, and API specifications         │
-└──────────────────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-┌──────────────────────────────────────────────────────────┐
-│ 🎨 SZP.ART - Creative Content & ASCII Art                │
-├──────────────────────────────────────────────────────────┤
-│ Visit: szp://szp.art/                                    │
-│ ASCII galleries, code poetry, and digital creativity     │
-└──────────────────────────────────────────────────────────┘
+💻 DEVELOPER RESOURCES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL:  szp://szp.dev/
+Type: Documentation & Tutorials
+Feed: Browse all developer content
+Item: szp://szp.dev/item/dev-001
+      → "SZP Protocol Specification"
 
-┌──────────────────────────────────────────────────────────┐
-│ 📊 SZP.DATA - Statistics & Analytics                     │
-├──────────────────────────────────────────────────────────┤
-│ Visit: szp://szp.data/                                   │
-│ Protocol statistics, usage analytics, and visualizations │
-└──────────────────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-┌──────────────────────────────────────────────────────────┐
-│ 💬 SZP.SOCIAL - Community Feed                           │
-├──────────────────────────────────────────────────────────┤
-│ Visit: szp://szp.social/                                 │
-│ Community updates, discussions, and social interactions  │
-└──────────────────────────────────────────────────────────┘
+🎨 CREATIVE CONTENT & ASCII ART
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL:  szp://szp.art/
+Type: ASCII Art Galleries & Code Poetry
+Feed: Browse all creative works
+Item: szp://szp.art/item/art-001
+      → "ASCII Gallery: Digital Dreams"
 
-Note: To access these domains, use Host header:
-  REQUEST GET / SZP/1.0
-  Host: szp.news
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Or visit szp://localhost:9042/api/data for REST API demo
+📊 STATISTICS & ANALYTICS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL:  szp://szp.data/
+Type: Protocol Statistics & Adoption Data
+Feed: Browse all analytics data
+Item: szp://szp.data/item/data-001
+      → "Protocol Adoption Statistics Q1 2026"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💬 COMMUNITY FEED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL:  szp://szp.social/
+Type: Community Updates & Social Content
+Feed: Browse all community posts
+Item: szp://szp.social/item/social-001
+      → "Community Updates Feed"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HOW TO VISIT A DOMAIN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Copy the URL from above (e.g., szp://szp.news/)
+2. Click on the address bar
+3. Paste the URL
+4. Press Enter
+
+Each domain contains multiple items accessible via:
+  szp://<domain>/item/<item-id>
+
+For example:
+  - szp://szp.news/item/news-001
+  - szp://szp.dev/item/dev-001
+  - szp://szp.art/item/art-001
+  - etc.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OTHER FEATURES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- szp://localhost:9042/api/data      REST API Demo (GET/POST/PUT/DELETE)
+- szp://localhost:9042/welcome       Welcome page with getting started
+- szp://localhost:9042/time          Current server time
+- szp://localhost:9042/echo          Echo your requests
+- szp://localhost:9042/               Root directory with help
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
         return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, body)
 

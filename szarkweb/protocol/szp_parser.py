@@ -49,7 +49,7 @@ class SzpRequest:
 
         # Set standard headers
         if "User-Agent" not in self.headers:
-            self.headers["User-Agent"] = "SzarkWeb/0.1"
+            self.headers["User-Agent"] = "SzarkWeb/0.2"
         if self.body and "Content-Length" not in self.headers:
             self.headers["Content-Length"] = str(len(self.body.encode("utf-8")))
 
