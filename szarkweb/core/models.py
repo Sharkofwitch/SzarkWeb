@@ -77,6 +77,10 @@ class AppState:
     last_response: Optional[SzpResponse] = None
     is_loading: bool = False
     error_message: Optional[str] = None
+    
+    # Navigation state
+    navigation_history: List[str] = field(default_factory=list)
+    navigation_index: int = -1
 
     def add_to_history(self, entry: HistoryEntry):
         """Add an entry to the global history (max 50 entries)."""
@@ -87,3 +91,21 @@ class AppState:
     def clear_error(self):
         """Clear the current error message."""
         self.error_message = None
+    
+    def can_navigate_back(self) -> bool:
+        """Check if back navigation is possible."""
+        return self.navigation_index > 0
+    
+    def can_navigate_forward(self) -> bool:
+        """Check if forward navigation is possible."""
+        return self.navigation_index < len(self.navigation_history) - 1
+    
+    def add_navigation_entry(self, url: str):
+        """Add URL to navigation history."""
+        # Remove any forward history if we're navigating from middle of stack
+        if self.navigation_index < len(self.navigation_history) - 1:
+            self.navigation_history = self.navigation_history[:self.navigation_index + 1]
+        
+        # Add new URL
+        self.navigation_history.append(url)
+        self.navigation_index = len(self.navigation_history) - 1

@@ -5,8 +5,8 @@ Contains the address bar, content view, and status bar.
 """
 
 from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
-from PySide6.QtCore import QThread, Signal, QObject
-from PySide6.QtGui import QIcon
+from PySide6.QtCore import QThread, Signal, QObject, Qt
+from PySide6.QtGui import QIcon, QKeySequence, QShortcut
 
 from szarkweb.ui.widgets import AddressBar, ContentView, StatusBar
 from szarkweb.ui.theme import Stylesheets, Sizes, Colors
@@ -85,6 +85,8 @@ class MainWindow(QMainWindow):
         # Create and add address bar
         self.address_bar = AddressBar()
         self.address_bar.navigate_requested.connect(self._on_navigate_requested)
+        self.address_bar.back_requested.connect(self._on_back_requested)
+        self.address_bar.forward_requested.connect(self._on_forward_requested)
         layout.addWidget(self.address_bar)
 
         # Create and add content view
@@ -101,7 +103,42 @@ class MainWindow(QMainWindow):
         # Apply stylesheet
         self.setStyleSheet(Stylesheets.get_main_stylesheet())
 
+        # Setup keyboard shortcuts
+        self._setup_shortcuts()
+
         log.info("MainWindow created successfully", "MainWindow")
+
+    def _setup_shortcuts(self):
+        """Setup keyboard shortcuts for navigation."""
+        # Back: Cmd+[ on macOS, Alt+Left on other platforms
+        back_shortcut = QShortcut(QKeySequence("Cmd+["), self)
+        back_shortcut.activated.connect(self._on_back_requested)
+        
+        # Forward: Cmd+] on macOS, Alt+Right on other platforms
+        forward_shortcut = QShortcut(QKeySequence("Cmd+]"), self)
+        forward_shortcut.activated.connect(self._on_forward_requested)
+        
+        log.info("Keyboard shortcuts configured", "MainWindow")
+    
+    def _on_back_requested(self):
+        """Handle back navigation request."""
+        url = self.controller.navigate_back()
+        if url:
+            self._navigate_to_url(url, add_to_history=False)
+            self._update_navigation_buttons()
+    
+    def _on_forward_requested(self):
+        """Handle forward navigation request."""
+        url = self.controller.navigate_forward()
+        if url:
+            self._navigate_to_url(url, add_to_history=False)
+            self._update_navigation_buttons()
+    
+    def _update_navigation_buttons(self):
+        """Update the state of navigation buttons."""
+        can_back = self.controller.can_navigate_back()
+        can_forward = self.controller.can_navigate_forward()
+        self.address_bar.update_navigation_buttons(can_back, can_forward)
 
     def _on_navigate_requested(self, url: str):
         """
@@ -111,13 +148,27 @@ class MainWindow(QMainWindow):
             url: The URL to navigate to
         """
         log.info(f"Navigation requested: {url}", "MainWindow")
-
+        self._navigate_to_url(url, add_to_history=True)
+    
+    def _navigate_to_url(self, url: str, add_to_history: bool = True):
+        """
+        Navigate to a URL.
+        
+        Args:
+            url: The URL to navigate to
+            add_to_history: Whether to add this URL to navigation history
+        """
         # Update address bar
         self.address_bar.set_url(url)
 
         # Update UI state
         self.content_view.set_loading_message()
         self.status_bar_widget.set_loading()
+        
+        # Add to navigation history if requested
+        if add_to_history:
+            self.controller.state.add_navigation_entry(url)
+            self._update_navigation_buttons()
 
         # Perform navigation in background thread
         thread = QThread()

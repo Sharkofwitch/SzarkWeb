@@ -25,11 +25,15 @@ class AddressBar(QWidget):
     """
     Custom address bar widget.
 
-    Contains an input field for SZP URLs and a Go button.
+    Contains navigation buttons, input field for SZP URLs and a Go button.
     """
 
     # Signal emitted when user clicks Go or presses Enter
     navigate_requested = Signal(str)
+    # Signal emitted when user clicks back button
+    back_requested = Signal()
+    # Signal emitted when user clicks forward button
+    forward_requested = Signal()
 
     def __init__(self, parent=None):
         """
@@ -45,6 +49,22 @@ class AddressBar(QWidget):
         layout = QHBoxLayout()
         layout.setContentsMargins(Sizes.MARGIN_SMALL, Sizes.MARGIN_SMALL, Sizes.MARGIN_SMALL, Sizes.MARGIN_SMALL)
         layout.setSpacing(Sizes.MARGIN_NORMAL)
+
+        # Back button
+        self.back_button = QPushButton("◀")
+        self.back_button.setMaximumWidth(35)
+        self.back_button.setToolTip("Back (Cmd+[)")
+        self.back_button.clicked.connect(self._on_back_clicked)
+        self.back_button.setEnabled(False)
+        layout.addWidget(self.back_button)
+
+        # Forward button
+        self.forward_button = QPushButton("▶")
+        self.forward_button.setMaximumWidth(35)
+        self.forward_button.setToolTip("Forward (Cmd+])")
+        self.forward_button.clicked.connect(self._on_forward_clicked)
+        self.forward_button.setEnabled(False)
+        layout.addWidget(self.forward_button)
 
         # URL input field
         self.url_input = QLineEdit()
@@ -69,6 +89,16 @@ class AddressBar(QWidget):
     def _on_go_clicked(self):
         """Handle Go button click."""
         self._emit_navigate()
+    
+    def _on_back_clicked(self):
+        """Handle Back button click."""
+        log.debug("Back button clicked", "AddressBar")
+        self.back_requested.emit()
+    
+    def _on_forward_clicked(self):
+        """Handle Forward button click."""
+        log.debug("Forward button clicked", "AddressBar")
+        self.forward_requested.emit()
 
     def _emit_navigate(self):
         """Emit the navigate_requested signal with the current URL."""
@@ -94,6 +124,17 @@ class AddressBar(QWidget):
             The URL text
         """
         return self.url_input.text()
+    
+    def update_navigation_buttons(self, can_back: bool, can_forward: bool):
+        """
+        Update the enabled state of navigation buttons.
+        
+        Args:
+            can_back: Whether back navigation is possible
+            can_forward: Whether forward navigation is possible
+        """
+        self.back_button.setEnabled(can_back)
+        self.forward_button.setEnabled(can_forward)
 
 
 class ContentView(QPlainTextEdit):
