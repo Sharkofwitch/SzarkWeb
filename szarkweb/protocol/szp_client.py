@@ -93,8 +93,12 @@ class SzpClient:
 
         host, port, path = parsed
 
-        # Create and send request
+        # Create request
         request = SzpRequest("GET", path)
+        
+        # Add Host header for domain-based routing
+        request.headers["Host"] = host
+        
         return self._send_request(host, port, request)
 
     def _send_request(

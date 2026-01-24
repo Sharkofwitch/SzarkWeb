@@ -8,14 +8,21 @@ import socket
 import threading
 import time
 from socketserver import ThreadingTCPServer, BaseRequestHandler
-from typing import Optional
+from typing import Optional, Dict
 
 from szarkweb.protocol.szp_parser import SzpRequest, SzpResponse, SzpRequestParser
+from szarkweb.protocol.domain_content import DomainContentProvider
 from szarkweb.utils.logger import log
 
 
 class SzpServerHandler(BaseRequestHandler):
     """Handler for individual client connections to the SZP server."""
+
+    # Class-level content provider (shared across all requests)
+    _content_provider = DomainContentProvider()
+    
+    # In-memory data storage for POST/PUT/DELETE demonstrations
+    _data_store: Dict[str, str] = {}
 
     def handle(self):
         """Handle a client connection."""
@@ -63,8 +70,16 @@ class SzpServerHandler(BaseRequestHandler):
             SzpResponse to send back to client
         """
         path = request.path.rstrip("/")
+        
+        # Check if this is a domain-based request
+        # Extract host from headers if present
+        host = request.headers.get("Host", "")
+        
+        # Handle domain content
+        if host in ["szp.news", "szp.dev", "szp.art", "szp.data", "szp.social"]:
+            return self._handle_domain_request(host, path, request)
 
-        # Route based on path
+        # Standard routes
         if path == "" or path == "/":
             return self._handle_root(request)
         elif path == "/welcome":
@@ -73,23 +88,48 @@ class SzpServerHandler(BaseRequestHandler):
             return self._handle_time(request)
         elif path == "/echo":
             return self._handle_echo(request)
+        elif path == "/domains":
+            return self._handle_domains(request)
+        elif path.startswith("/api/data"):
+            return self._handle_api_data(request, path)
         else:
             return SzpResponse(404, "Not Found", {}, f"Path '{request.path}' not found")
 
     @staticmethod
     def _handle_root(request: SzpRequest) -> SzpResponse:
         """Handle requests to the root path."""
-        body = """Welcome to SzarkWeb Demo Server!
+        body = """╔════════════════════════════════════════════════════════════╗
+║          Welcome to SzarkWeb Demo Server!                  ║
+╚════════════════════════════════════════════════════════════╝
 
 This is the root path (/).
 
-Try these paths:
-- /welcome  : Introduction to SzarkWeb
-- /time     : Current server time
-- /echo     : Echo your request (POST)
+📍 STANDARD PATHS:
+──────────────────
+• /welcome  : Introduction to SzarkWeb
+• /time     : Current server time
+• /echo     : Echo your request
+• /domains  : List all available domains
+
+🌐 INNOVATIVE DOMAINS:
+──────────────────────
+• szp://szp.news/    : Tech news & updates
+• szp://szp.dev/     : Developer resources
+• szp://szp.art/     : Creative ASCII art
+• szp://szp.data/    : Statistics & analytics
+• szp://szp.social/  : Community feed
+
+🔧 REST API DEMO:
+─────────────────
+• GET    /api/data         : List all stored data
+• GET    /api/data/[id]    : Get specific item
+• POST   /api/data         : Create new item (requires body)
+• PUT    /api/data/[id]    : Update item (requires body)
+• DELETE /api/data/[id]    : Delete item
 
 Protocol: SZP/1.0
-Server: SzarkWeb Demo Server/0.1
+Server: SzarkWeb Demo Server/0.2
+Methods: GET, POST, PUT, DELETE
 """
         return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, body)
 
@@ -157,6 +197,141 @@ Headers:
             body += f"\nBody:\n{request.body}"
 
         return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, body)
+    
+    @staticmethod
+    def _handle_domains(request: SzpRequest) -> SzpResponse:
+        """Handle requests to /domains - list available domains."""
+        body = """╔══════════════════════════════════════════════════════════╗
+║               AVAILABLE SZP DOMAINS                       ║
+╚══════════════════════════════════════════════════════════╝
+
+Explore the SZP ecosystem with these innovative domains:
+
+┌──────────────────────────────────────────────────────────┐
+│ 📰 SZP.NEWS - Tech News & Updates                        │
+├──────────────────────────────────────────────────────────┤
+│ Visit: szp://szp.news/                                   │
+│ Latest protocol news, announcements, and community posts │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 💻 SZP.DEV - Developer Resources                         │
+├──────────────────────────────────────────────────────────┤
+│ Visit: szp://szp.dev/                                    │
+│ Documentation, tutorials, and API specifications         │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 🎨 SZP.ART - Creative Content & ASCII Art                │
+├──────────────────────────────────────────────────────────┤
+│ Visit: szp://szp.art/                                    │
+│ ASCII galleries, code poetry, and digital creativity     │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 📊 SZP.DATA - Statistics & Analytics                     │
+├──────────────────────────────────────────────────────────┤
+│ Visit: szp://szp.data/                                   │
+│ Protocol statistics, usage analytics, and visualizations │
+└──────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────┐
+│ 💬 SZP.SOCIAL - Community Feed                           │
+├──────────────────────────────────────────────────────────┤
+│ Visit: szp://szp.social/                                 │
+│ Community updates, discussions, and social interactions  │
+└──────────────────────────────────────────────────────────┘
+
+Note: To access these domains, use Host header:
+  REQUEST GET / SZP/1.0
+  Host: szp.news
+
+Or visit szp://localhost:9042/api/data for REST API demo
+"""
+        return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, body)
+
+    def _handle_domain_request(self, domain: str, path: str, request: SzpRequest) -> SzpResponse:
+        """Handle requests to special domains."""
+        # Root path - show domain feed
+        if path == "" or path == "/":
+            content = self._content_provider.get_domain_content(domain)
+            if content:
+                return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, content)
+        
+        # Item path - show specific item
+        elif path.startswith("/item/"):
+            item_id = path.split("/item/")[1]
+            content = self._content_provider.get_item(domain, item_id)
+            if content:
+                return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, content)
+            else:
+                return SzpResponse(404, "Not Found", {}, f"Item {item_id} not found")
+        
+        return SzpResponse(404, "Not Found", {}, f"Path '{path}' not found on {domain}")
+
+    def _handle_api_data(self, request: SzpRequest, path: str) -> SzpResponse:
+        """Handle RESTful API requests demonstrating POST/PUT/DELETE."""
+        # Extract ID if present
+        parts = path.split("/")
+        resource_id = parts[3] if len(parts) > 3 else None
+        
+        if request.method == "GET":
+            if resource_id:
+                # Get specific item
+                data = self._data_store.get(resource_id)
+                if data:
+                    return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, 
+                                     f"Data for ID {resource_id}:\n{data}")
+                else:
+                    return SzpResponse(404, "Not Found", {}, f"Resource {resource_id} not found")
+            else:
+                # List all items
+                if self._data_store:
+                    body = "Stored Data:\n" + "\n".join(
+                        f"  {k}: {v[:50]}..." if len(v) > 50 else f"  {k}: {v}"
+                        for k, v in self._data_store.items()
+                    )
+                else:
+                    body = "No data stored yet. Try POST to /api/data"
+                return SzpResponse(200, "OK", {"Content-Type": "text/plain"}, body)
+        
+        elif request.method == "POST":
+            # Create new resource
+            if not request.body:
+                return SzpResponse(400, "Bad Request", {}, "Body required for POST")
+            
+            # Generate ID
+            new_id = f"item-{len(self._data_store) + 1}"
+            self._data_store[new_id] = request.body
+            
+            return SzpResponse(201, "Created", {"Content-Type": "text/plain"},
+                             f"Resource created with ID: {new_id}\n\nAccess at: /api/data/{new_id}")
+        
+        elif request.method == "PUT":
+            if not resource_id:
+                return SzpResponse(400, "Bad Request", {}, "Resource ID required for PUT")
+            if not request.body:
+                return SzpResponse(400, "Bad Request", {}, "Body required for PUT")
+            
+            # Update resource
+            self._data_store[resource_id] = request.body
+            return SzpResponse(200, "OK", {"Content-Type": "text/plain"},
+                             f"Resource {resource_id} updated successfully")
+        
+        elif request.method == "DELETE":
+            if not resource_id:
+                return SzpResponse(400, "Bad Request", {}, "Resource ID required for DELETE")
+            
+            # Delete resource
+            if resource_id in self._data_store:
+                del self._data_store[resource_id]
+                return SzpResponse(200, "OK", {"Content-Type": "text/plain"},
+                                 f"Resource {resource_id} deleted successfully")
+            else:
+                return SzpResponse(404, "Not Found", {}, f"Resource {resource_id} not found")
+        
+        return SzpResponse(405, "Method Not Allowed", {}, 
+                         f"Method {request.method} not supported for this endpoint")
 
 
 class SzpServer:
