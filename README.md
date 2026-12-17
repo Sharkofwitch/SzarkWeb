@@ -1,12 +1,12 @@
-# SzarkWeb
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-v2-dark.svg"><img src="assets/readme/hero-v2-light.svg" width="100%" alt="SzarkWeb — a minimalist browser for the SZP protocol"></picture>
 
-A minimalist desktop browser, written in Python with PySide6, for **SZP
-(Szark Protocol)** — a custom text-based protocol modelled on HTTP. The
-repo contains both the browser and a built-in demo server, so the whole
-ecosystem runs locally. Current version: v0.2.0 (see
-[CHANGELOG.md](CHANGELOG.md)).
+<p align="center"><sub>v0.2.0 · [CHANGELOG.md](CHANGELOG.md) · Demo server on `localhost:9042`</sub></p>
 
-## Features
+A minimalist desktop browser, written in Python with PySide6, for **SZP (Szark Protocol)** — a custom text-based protocol modelled on HTTP. SzarkWeb is a **protocol experiment**: a small, readable playground for how a browser, a wire format and a server fit together — not a replacement for HTTP(S) and not a hardened, production-grade stack. The repo contains both the browser and a built-in demo server, so the whole ecosystem runs locally. Current version: v0.2.0 (see [CHANGELOG.md](CHANGELOG.md)).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-v2-dark.svg"><img src="assets/readme/divider-v2-light.svg" width="100%" alt="Divider"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-01-features-v2-dark.svg"><img src="assets/readme/section-01-features-v2-light.svg" width="100%" alt="01 · Features"></picture>
 
 - **Multi-tab browsing** — independent history and address bar per tab,
   `Cmd+T` / `Cmd+W` to open and close tabs, dynamic tab titles
@@ -22,7 +22,9 @@ ecosystem runs locally. Current version: v0.2.0 (see
   domain-based routing
 - **Modular architecture** — protocol, UI and core layers, type-hinted code
 
-## Quick start
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-v2-dark.svg"><img src="assets/readme/divider-v2-light.svg" width="100%" alt="Divider"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-02-quick-start-v2-dark.svg"><img src="assets/readme/section-02-quick-start-v2-light.svg" width="100%" alt="02 · Quick start"></picture>
 
 Requirements: Python 3.10+ and PySide6.
 
@@ -38,7 +40,11 @@ python run_szarkweb.py --no-server  # GUI only
 python run_server.py --host localhost --port 9042  # server only
 ```
 
-## Demo URLs
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stack-v2-dark.svg"><img src="assets/readme/stack-v2-light.svg" width="100%" alt="Tech stack"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-v2-dark.svg"><img src="assets/readme/divider-v2-light.svg" width="100%" alt="Divider"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-03-demo-urls-v2-dark.svg"><img src="assets/readme/section-03-demo-urls-v2-light.svg" width="100%" alt="03 · Demo URLs"></picture>
 
 ```
 szp://localhost:9042/            # root & available endpoints
@@ -50,7 +56,9 @@ szp://szp.news/item/news-001     # specific article
 szp://localhost:9042/api/data    # REST demo: list items
 ```
 
-## The SZP protocol
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-v2-dark.svg"><img src="assets/readme/divider-v2-light.svg" width="100%" alt="Divider"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-04-the-szp-protocol-v2-dark.svg"><img src="assets/readme/section-04-the-szp-protocol-v2-light.svg" width="100%" alt="04 · The SZP protocol"></picture>
 
 Request:
 
@@ -76,7 +84,9 @@ Status codes follow HTTP conventions (`200`, `201`, `400`, `404`, `405`,
 from the URL domain (`szp.news`, `szp.dev`, …) while connecting to the
 local server, which routes on that header.
 
-## Project structure
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-v2-dark.svg"><img src="assets/readme/divider-v2-light.svg" width="100%" alt="Divider"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-05-project-structure-und-tests-v2-dark.svg"><img src="assets/readme/section-05-project-structure-und-tests-v2-light.svg" width="100%" alt="05 · Project structure & tests"></picture>
 
 ```
 szarkweb/
@@ -89,13 +99,15 @@ run_server.py         # server-only launcher
 test_v02_features.py  # feature tests
 ```
 
-## Tests
+**Tests**
 
 ```bash
 .venv/bin/python test_v02_features.py
 ```
 
-## Troubleshooting
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/divider-v2-dark.svg"><img src="assets/readme/divider-v2-light.svg" width="100%" alt="Divider"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/section-06-troubleshooting-v2-dark.svg"><img src="assets/readme/section-06-troubleshooting-v2-light.svg" width="100%" alt="06 · Troubleshooting"></picture>
 
 - **"Address already in use"** — something is already listening on port
   9042; stop it or start the server on another port
@@ -104,3 +116,5 @@ test_v02_features.py  # feature tests
   environment (`pip install --upgrade PySide6`).
 - **Connection refused** — make sure the server is running
   (`python run_server.py`) before starting the GUI with `--no-server`.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/footer-v2-dark.svg"><img src="assets/readme/footer-v2-light.svg" width="100%" alt="SZARKWEB · v0.2.0 · AN EXPERIMENT"></picture>
